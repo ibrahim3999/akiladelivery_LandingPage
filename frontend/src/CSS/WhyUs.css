@@ -1,0 +1,88 @@
+.why-section {
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: linear-gradient(90deg, #ffffff 0%, #fff7f0 100%);
+  border-radius: 2rem;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  text-align: center;
+  direction: rtl; /* עברית */
+}
+
+.why-section h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ff7f00;
+  margin-bottom: 1rem;
+}
+
+.why-text {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+}
+
+.why-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.why-box {
+  background: #fff;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.why-box:hover {
+  transform: translateY(-5px);
+}
+
+.why-box h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.why-box p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.5;
+}
+.why-box {
+  background: #fff;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+
+.why-box:hover {
+  transform: translateY(-5px);
+}
+
+.why-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 1rem;
+  object-fit: contain;
+}
+
+.why-box h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.why-box p {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.5;
+}

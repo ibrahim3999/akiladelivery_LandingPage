@@ -1,0 +1,334 @@
+.contact-form {
+  padding: 2rem;
+  border-radius: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  direction: rtl;
+  
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 767px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-form input,
+.contact-form select {
+  direction: rtl;
+  padding: 1rem;
+  border-radius: 1rem;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  appearance: none;
+}
+
+.contact-form select {
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 5.5l6 6 6-6'/ %3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+  height: calc(1rem + 2 * 1rem);
+}
+
+.contact-form button {
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/* ---- עיצובים לפי Variants ---- */
+
+/* Light */
+.contact-section.light .contact-form {
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+.contact-section.light .contact-form input,
+.contact-section.light .contact-form select {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  color: #222;
+}
+.contact-section.light .contact-form button {
+  background: linear-gradient(90deg, #ff7f00, #ff9933);
+  color: #fff;
+}
+.contact-section.light .contact-form button:hover {
+  background: linear-gradient(90deg, #e56a00, #ff7f00);
+}
+
+/* Dark */
+.contact-section.dark .contact-form {
+  background: #222;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  border: 1px solid #333;
+}
+.contact-section.dark .contact-form input,
+.contact-section.dark .contact-form select {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #fff;
+}
+.contact-section.dark .contact-form input:focus,
+.contact-section.dark .contact-form select:focus {
+  border-color: #ff7f00;
+  box-shadow: 0 0 0 3px rgba(255,127,0,0.2);
+  background: #333;
+}
+.contact-section.dark .contact-form button {
+  background: linear-gradient(90deg, #ff7f00, #ffbb33);
+  color: #121212;
+  font-weight: 700;
+}
+.contact-section.dark .contact-form button:hover {
+  background: linear-gradient(90deg, #ffa500, #ff8c00);
+  color: #fff;
+}
+
+/* Light-Modern */
+/* Light-Modern עם גדלים כמו Minimal-White */
+.contact-section.light-modern .contact-form {
+  background: #fff;
+  border-radius: 1.5rem; /* כמו Minimal-White */
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  
+  padding: 2rem;           /* פדינג פנימי */
+  max-width: 500px;        /* רוחב מקסימלי */
+  margin: 2rem auto;       /* מרכז את הטופס בדף */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  direction: right;
+}
+
+/* עדכון כפתור לגודל כמו Minimal-White */
+.contact-section.light-modern .contact-form button {
+  padding: 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 1.2rem;
+}
+
+/* שדות גם בגודל מותאם */
+.contact-section.light-modern .contact-form input,
+.contact-section.light-modern .contact-form select {
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 1rem;
+  direction: rtl;
+}
+
+
+/* Dark-Elegant */
+.contact-section.dark-elegant .contact-form {
+  background: #1c1c1c;
+  border: 1px solid #333;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Minimal-White */
+.contact-section.minimal-white .contact-form {
+  background: #fff;
+  border-radius: 1.5rem;
+  border: 2px solid #ff7f00;
+  box-shadow: none;
+  padding: 2rem;
+  
+
+  max-width: 500px; /* רוחב מקסימלי */
+  margin: 2rem auto;   /* מרכז את הטופס בדף */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  top: -80px;
+}
+
+
+.contact-section.minimal-white .contact-form input,
+.contact-section.minimal-white .contact-form select {
+  padding: 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid #ffbb33;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+
+.contact-section.minimal-white .contact-form button {
+  background: #ff7f00;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 0.8rem;
+  padding: 1.1rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+}
+
+.contact-section.minimal-white .contact-form button:hover {
+  background: #ff9933;
+}
+/* ---- Minimal-White H2 ---- */
+
+/* Gradient-Sunset */
+.contact-section.gradient-sunset .contact-form {
+  background: linear-gradient(135deg, #ff7f00, #ffbb33, #ffc966);
+  border-radius: 2rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+/* Dark-Neon */
+.contact-section.dark-neon .contact-form {
+  background: #121212;
+  border-radius: 2.5rem;
+  padding: 2rem 2.5rem;
+  max-width: 500px;
+  margin: 2rem auto;
+  box-shadow: 
+      0 0 20px rgba(255,127,0,0.5),
+      inset 0 0 10px rgba(255,127,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  
+}
+
+/* H2 בתוך הטופס */
+.contact-section.dark-neon .contact-form h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffbb33;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.contact-section.dark-neon .contact-form h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #ff7f00;
+  border-radius: 2px;
+  margin: 10px auto 0;
+  transition: width 0.3s ease;
+}
+
+.contact-section.dark-neon .contact-form h2:hover::after {
+  width: 120px;
+}
+
+/* שדות קלט */
+.contact-section.dark-neon .contact-form input,
+.contact-section.dark-neon .contact-form select {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #ff7f00;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.contact-section.dark-neon .contact-form input:focus,
+.contact-section.dark-neon .contact-form select:focus {
+  border-color: #ffbb33;
+  box-shadow: 0 0 10px rgba(255,127,0,0.4);
+  background: #222;
+}
+
+/* כפתור */
+.contact-section.dark-neon .contact-form button {
+  background: linear-gradient(90deg, #ff7f00, #ffbb33);
+  color: #121212;
+  font-weight: 700;
+  padding: 1rem;
+  font-size: 1.2rem; /* קצת יותר גדול */
+  border: none;
+  border-radius: 1.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.contact-section.dark-neon .contact-form button:hover {
+  background: linear-gradient(90deg, #ffa500, #ff8c00);
+  box-shadow: 0 0 15px rgba(255,127,0,0.6);
+  color: #fff;
+}
+
+/* Pastel */
+.contact-section.pastel .contact-form {
+  background: #fff3e0;
+  border-radius: 2rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ---- כותרת h2 ---- */
+.contact-text h2 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-align: right;
+  position: relative;
+  transition: all 0.3s ease;
+  padding-right: 0.5rem;
+  
+}
+
+.contact-text h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background:  #fff;
+  border-radius: 2px;
+  margin-top: 8px;
+  transition: width 0.3s ease;
+}
+
+.contact-text h2:hover::after {
+  width: 100px;
+}
+
+.contact-text h2 {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: slideFadeIn 0.6s forwards;
+  color: #fff;
+
+}
+
+@keyframes slideFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

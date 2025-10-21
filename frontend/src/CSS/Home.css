@@ -1,0 +1,78 @@
+/* =================== דסקטופ =================== */
+body.desktop #home{ /* גובה דינמי לפי חלון + רווח קבוע */ padding-top: calc(70px + 2rem); 
+    /* 70px = גובה ההאדר שלך */ min-height: 100vh;
+     /* תמיד תופס לפחות את כל המסך */ box-sizing: border-box;
+      transform: left;
+}
+/* טאבלט */
+@media (max-width: 1024px) {
+  body.desktop #home {
+    padding-top: calc(60px + 1.5rem);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* מובייל רגיל */
+@media (max-width: 768px) {
+  body.desktop #home {
+    padding-top: calc(60px + 1rem);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* טלפונים קטנים במיוחד */
+@media (max-width: 480px) {
+  body.desktop #home {
+    padding-top: calc(60px + 0.5rem);
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+}
+
+
+/* =================== מובייל =================== */
+body.mobile #home {
+  padding-top: calc(70px + 2rem);
+  min-height: 100vh;
+  max-width: 1200px;   /* מונע גלילה אופקית */
+  width: 100%;
+  margin: 0 auto;      /* מרכז את התוכן */
+  padding-left: 2rem;
+  padding-right: 2rem;
+  box-sizing: border-box;
+}
+
+/* טאבלט בתוך מובייל */
+@media (max-width: 1024px) {
+  body.mobile #home {
+    padding-top: calc(60px + 1.5rem);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* מובייל רגיל */
+@media (max-width: 768px) {
+  body.mobile #home {
+    padding-top: calc(60px + 1rem);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* טלפונים קטנים במיוחד */
+@media (max-width: 480px) {
+  body.mobile #home {
+    padding-top: calc(60px + 0.5rem);
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+}
+
+/* font-size דינמי לכל הטקסט */
+#home * {
+  font-size: clamp(0.9rem, 1.2vw, 1.2rem);
+  box-sizing: border-box;
+}

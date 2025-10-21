@@ -1,0 +1,13 @@
+/* Home.css */
+
+/* מוסיפים רווח דינמי מתחת ל-Header */
+#home {
+  padding-top: clamp(100px, 12vh, 150px); /* מתאים אוטומטית לפי גובה המסך */
+}
+
+/* רספונסיבי למובייל */
+@media screen and (max-width: 768px) {
+  #home {
+    padding-top: clamp(60px, 15vh, 100px); /* ריווח קטן יותר במובייל */
+  }
+}

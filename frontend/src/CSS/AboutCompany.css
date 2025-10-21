@@ -1,0 +1,95 @@
+.about-company {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 80vh;
+  padding: 60px 100px;
+  box-sizing: border-box;
+  background: linear-gradient(120deg, #fff7f0, #ffeedd); /* גרדיאנט עדין */
+  gap: 50px;
+  flex-wrap: wrap;
+  
+}
+
+.about-company .image-container {
+  flex: 1;
+  min-width: 400px;
+  animation: slideInLeft 1s ease-out;
+  display: flex;
+  justify-content: flex-end; /* דוחף את התמונה לצד ימין */
+}
+
+.about-company .image-container img {
+  width: 100%;
+  height: auto;
+  border-radius: 25px;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.about-company .image-container img:hover {
+  transform: scale(1.05);
+}
+
+.about-company .content {
+  flex: 1;
+  min-width: 350px;
+  text-align: right;
+  direction: rtl;
+  animation: slideInRight 1s ease-out;
+}
+
+.about-company .content h1 {
+  font-size: 3rem;
+  color: #ff7a00;
+  margin-bottom: 25px;
+  font-weight: 800;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+}
+
+.about-company .content p {
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+/* אנימציות */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* רספונסיבי לטלפונים */
+@media (max-width: 768px) {
+  .about-company {
+    flex-direction: column-reverse;
+    padding: 30px 20px;
+    gap: 30px;
+  }
+
+  .about-company .image-container {
+    justify-content: center; /* התמונה באמצע */
+    min-width: unset; /* שלא יחרוג */
+  }
+
+  .about-company .content {
+    text-align: center;
+  }
+
+  .about-company .content h1 {
+    font-size: 2rem;
+  }
+
+  .about-company .content p {
+    font-size: 1rem;
+  }
+  
+}

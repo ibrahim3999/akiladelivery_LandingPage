@@ -1,0 +1,153 @@
+.faq-wrapper {
+  display: flex;
+  gap: 1rem;
+  width: 95vw;       /* כל רוחב המסך */
+  margin: 0;          /* אין מרווחים */
+  padding: 0;         /* בלי padding */
+  align-items: flex-start;
+  flex-wrap: nowrap;  /* לא ירדו שורה */
+  justify-content: flex-end; /* כל התוכן לימין */
+  direction: rtl;
+}
+
+/* עמודות */
+.faq-section, .faq-image {
+  flex: 1;
+  min-width: 100px; /* מונע overflow */
+  margin:150px auto ;
+}
+.faq-image img {
+  width: 100%;        /* תמלא את כל העמודה */
+  height: 100%;       /* שמירה על פרופורציות */
+  object-fit: cover;  /* חיתוך כדי להתאים */
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  
+}
+
+/* רספונסיבי */
+@media (max-width: 1200px) {
+  .faq-wrapper {
+    flex-direction: column;
+  }
+  .faq-image img {
+    height: auto;
+  }
+}
+
+/* כותרת FAQ */
+.faq-section h2 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: #ff7f00;
+  position: relative;
+}
+.faq-section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #ff7f00;
+  border-radius: 2px;
+  margin: 10px auto 0 auto;
+  transition: width 0.3s ease;
+}
+.faq-section h2:hover::after {
+  width: 120px;
+}
+
+/* רשימת שאלות */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+/* כל שאלה */
+.faq-item {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: linear-gradient(90deg, #fff8f0, #fff5e6);
+}
+.faq-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* כותרת השאלה */
+.faq-question {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  color: #ff7f00;
+  background: linear-gradient(90deg, #fff5e6, #fff0d9);
+  transition: background 0.3s ease;
+}
+.faq-question:hover {
+  background: linear-gradient(90deg, #fff0d9, #ffe6c5);
+}
+
+/* חץ */
+.arrow {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+.faq-item.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* תשובה */
+.faq-answer {
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.5;
+  background: linear-gradient(90deg, #fff4e6, #fff1dc);
+  animation: fadeIn 0.3s ease-in-out;
+  border-top: 1px solid #ffe6c5;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* רספונסיבי למסכים קטנים (טלפון) */
+@media (max-width: 768px) {
+  .faq-wrapper {
+    flex-direction: column;       /* תצוגה אנכית */
+    width: 100%;                  /* למלא מסך */
+    padding: 1rem;                /* רווח מסביב */
+    align-items: stretch;         /* שהעמודות ימתחו */
+  }
+
+  .faq-section, .faq-image {
+    margin: 2rem 0;               /* רווח בין החלקים */
+    flex: unset;                  /* ביטול flex:1 */
+    min-width: auto;              /* ביטול הגבלה */
+  }
+
+  .faq-section h2 {
+    font-size: 1.6rem;            /* כותרת קטנה יותר */
+  }
+
+  .faq-question {
+    font-size: 1rem;              /* טקסט שאלה קטן יותר */
+    padding: 0.75rem 1rem;
+  }
+
+  .faq-answer {
+    font-size: 0.95rem;           /* טקסט תשובה קטן */
+    padding: 0.75rem 1rem;
+  }
+
+  .faq-image img {
+    border-radius: 1rem;
+    width: 100%;
+    height: auto;                 /* שמירה על פרופורציות */
+  }
+}

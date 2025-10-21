@@ -1,0 +1,146 @@
+body.desktop #home{ /* גובה דינמי לפי חלון + רווח קבוע */ padding-top: calc(70px + 2rem); 
+    /* 70px = גובה ההאדר שלך */ min-height: 100vh;
+     /* תמיד תופס לפחות את כל המסך */ box-sizing: border-box;
+      transform: left;
+}
+/* =================== דסקטופ =================== */
+body.desktop .icons-section {
+  padding: 15px 220px;
+  background-color: #f9f9f9;
+  text-align: center;
+  direction: rtl;
+  
+}
+
+body.desktop .icons-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+body.desktop .icon-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+body.desktop .icon-box:hover {
+  transform: translateY(-5px);
+}
+
+body.desktop .icon {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+/* טאבלט */
+@media (max-width: 1024px) {
+  body.desktop .icons-section {
+    padding: 15px 100px;
+  }
+
+  body.desktop .icons-container {
+    gap: 30px;
+  }
+
+  body.desktop .icon-box {
+    width: 180px;
+    padding: 18px;
+  }
+}
+
+/* מובייל רגיל */
+@media (max-width: 768px) {
+  body.desktop .icons-section {
+    padding: 15px 50px;
+  }
+
+  body.desktop .icons-container {
+    gap: 25px;
+  }
+
+  body.desktop .icon-box {
+    width: 45%;
+    padding: 15px;
+  }
+}
+
+/* טלפונים קטנים במיוחד */
+@media (max-width: 480px) {
+  body.desktop .icons-section {
+    padding: 15px 20px;
+  }
+
+  body.desktop .icons-container {
+    gap: 15px;
+  }
+
+  body.desktop .icon-box {
+    width: 90%;
+    padding: 12px;
+  }
+}
+
+
+/* =================== מובייל =================== */
+body.mobile .icons-section {
+  padding: 15px 20px;
+  background-color: #f9f9f9;
+  text-align: center;
+  direction: rtl;
+}
+
+body.mobile .icons-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+body.mobile .icon-box {
+  background: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  width: 45%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+body.mobile .icon-box:hover {
+  transform: translateY(-5px);
+}
+
+body.mobile .icon {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+/* טאבלט בתוך מובייל */
+@media (max-width: 1024px) {
+  body.mobile .icon-box {
+    width: 45%;
+    padding: 15px;
+  }
+}
+
+/* מובייל רגיל */
+@media (max-width: 768px) {
+  body.mobile .icon-box {
+    width: 70%;
+    padding: 12px;
+  }
+}
+
+/* טלפונים קטנים במיוחד */
+@media (max-width: 480px) {
+  body.mobile .icon-box {
+    width: 90%;
+    padding: 10px;
+  }
+}

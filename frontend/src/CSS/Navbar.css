@@ -1,0 +1,77 @@
+/* Navbar.css */
+
+.navbar {
+  background-color: #000; /* צבע רקע */
+  color: #fff;
+  padding: 20px 50px;
+  font-family: Arial, sans-serif;
+    direction: rtl;
+
+}
+
+.navbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+/* עמודות */
+.navbar-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* לוגו */
+.logo-column h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #FFD700; /* צבע זהב או אחר שיבלוט על רקע שחור */
+}
+
+/* תמונת לוגו */
+.logo-column img {
+  width: 120px; /* גודל מתאים */
+  height: auto;
+  margin-top: 5px;
+  filter: brightness(0) invert(1); /* הופך לוגו שחור ללבן אוטומטית */
+}
+
+/* קישורים */
+.navbar-column a {
+  color: #fff;
+  text-decoration: none;
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.navbar-column a:hover {
+  text-decoration: underline;
+    color: #ff9800; /* כתום בולט להדגשה */
+
+}
+
+/* עמודת צור קשר */
+.contact-column span {
+  display: block;
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+/* שורה רספונסיבית למובייל */
+@media (max-width: 900px) {
+  .navbar-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-column {
+    margin-bottom: 15px;
+  }
+
+  .logo-column img {
+    width: 100px;
+  }
+}

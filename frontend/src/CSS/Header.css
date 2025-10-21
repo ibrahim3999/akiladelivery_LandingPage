@@ -1,0 +1,163 @@
+/* Header.css */
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: clamp(5px, 2vw, 20px) clamp(15px, 5vw, 40px); 
+  /* padding: top/bottom, left/right */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  direction: rtl;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+  background: linear-gradient(270deg, #FFB347, #FFCC33, #FF6B00);
+  background-size: 600% 600%;
+  animation: gradientMove 10s ease infinite;
+  gap: clamp(0px, 1vw, 20px);
+  min-height: clamp(80px, 12vw, 150px);
+  
+ }
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* לוגו בצד שמאל */
+.logo {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: auto;          /* מותאם לגובה ההדר */
+  max-height: 100px;     /* לא יחתך */
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 0 10px #FFB347);
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+/* קישורים */
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  text-align: right;
+  margin-left: auto;
+  position: relative;
+}
+
+.nav-links a {
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 5px;
+  transition: color 0.3s ease, transform 0.2s ease, background-color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #FFB347, #FFCC33);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #ff9800;
+  transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+}
+
+/* כפתור CTA */
+.cta-button {
+  background: linear-gradient(45deg, #FFB347, #FF9800);
+  color: #fff;
+  border: none;
+  padding: 6px 16px; /* קטן יותר בהתאם להדר */
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-position 0.4s ease;
+  background-size: 200% 200%;
+}
+
+.cta-button:hover {
+  transform: scale(1.05);
+  background-position: right center;
+}
+
+/* רספונסיבי למובייל */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+    padding: 5px 15px; /* קטנה עוד יותר למובייל */
+    gap: 8px;
+    min-height: 80px; /* מספיק לגובה לוגו קטן */
+  }
+
+  .logo {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .logo img {
+    max-height: 60px; /* מותאם למובייל */
+    width: auto;
+  }
+
+  /* קישורים מסודרים ב-3 עמודות בשורה */
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .nav-links a {
+    font-size: 0.95rem;
+    display: block;
+    padding: 6px 0;
+  }
+
+  .cta-button {
+    grid-column: span 3;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+/* אפשרות לעיצוב קטנים יותר (480px) */
+@media (max-width: 480px) {
+  .nav-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cta-button {
+    grid-column: span 2;
+  }
+}

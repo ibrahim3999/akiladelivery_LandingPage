@@ -1,0 +1,120 @@
+/* =================== בסיס =================== */
+.contact-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: row; /* דסקטופ: תמונה + טופס ליד */
+  gap: 7rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.contact-image {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.contact-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 1.5rem;
+}
+
+.contact-image .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+}
+
+.contact-image h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact-image p {
+  font-size: 1.2rem;
+}
+
+/* טופס */
+.contact-form {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =================== רספונסיבי =================== */
+@media (max-width: 1024px) {
+  .contact-container {
+    flex-direction: column; /* תמונה מעל טופס */
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .contact-image h2 {
+    font-size: 2rem;
+  }
+
+  .contact-image p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1500px) {
+  .contact-page {
+    padding: 1rem;
+  }
+
+  .contact-image h2 {
+    font-size: 1.8rem;
+  }
+
+  .contact-image p {
+    font-size: 0.95rem;
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-image h2 {
+    font-size: 1.5rem;
+  }
+
+  .contact-image p {
+    font-size: 0.9rem;
+  }
+
+  .contact-page {
+    padding: 0.8rem;
+  }
+}

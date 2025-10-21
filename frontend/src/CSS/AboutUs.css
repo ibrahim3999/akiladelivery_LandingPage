@@ -1,0 +1,83 @@
+.about-section {
+  max-width: 1000px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: #fff7f0;
+  border-radius: 2rem;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+
+/* מבנה */
+.about-container {
+  display: flex;
+  flex-direction: column; /* ברירת מחדל – מובייל */
+  gap: 2rem;
+  align-items: center;
+  text-align: right; /* עבור עברית */
+  direction: rtl;
+}
+
+/* בדסקטופ עובר לשורה */
+@media (min-width: 768px) {
+  .about-container {
+    flex-direction: row;
+    gap: 3rem;
+    align-items: flex-start;
+  }
+}
+
+/* תמונה */
+.about-image img {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.03);
+}
+
+/* טקסט */
+.about-text h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #ff7f00;
+}
+
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+/* רספונסיביות – טלפונים */
+@media (max-width: 767px) {
+  .about-section {
+    margin: 2rem auto;
+    padding: 1.5rem;
+  }
+
+  .about-container {
+    gap: 1.5rem;
+    align-items: center;
+    text-align: center; /* במובייל טקסט במרכז */
+  }
+
+  .about-image img {
+    max-width: 90%; /* תמונה קטנה יותר */
+  }
+
+  .about-text h2 {
+    font-size: 1.6rem; /* כותרת קטנה יותר */
+  }
+
+  .about-text p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+}
