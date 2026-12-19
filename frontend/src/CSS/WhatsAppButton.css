@@ -1,26 +1,94 @@
 .whatsapp-button {
   position: fixed;
-  bottom: 20px;       
-  right: 20px;        
-  background-color:  #25D366;
-  color: rgb(32, 209, 58);
-  border-radius: 50%;
-  padding: 20px; /* הגדלנו את הכפתור */
-  width: 70px;   /* רוחב הכפתור */
-  height: 70px;  /* גובה הכפתור */
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  z-index: 1000;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;           /* התווית נפתחת לכיוון תוכן העמוד */
+  text-decoration: none;
+}
+
+/* העיגול הירוק */
+.whatsapp-circle {
+  color: #fff;
+  position: relative;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s;
+  flex-shrink: 0;
+  overflow: hidden;          /* חותך כל מה שיוצא מהעיגול */
+  background-color: #25D366;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s ease;
 }
 
-.whatsapp-button img {
-  width:130px;  /* גודל האייקון */
-  height: 90px;
+.whatsapp-icon {
+  width: 52%;
+  height: 52%;
+  display: block;
+}
+/* טבעת פעימה (מחוץ ל-overflow, לכן על הכפתור עצמו) */
+.whatsapp-button::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  margin-top: -35px;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: waPulse 2.2s ease-out infinite;
+  pointer-events: none;
 }
 
-.whatsapp-button:hover {
+.whatsapp-button:hover .whatsapp-circle,
+.whatsapp-button:focus-visible .whatsapp-circle {
   transform: scale(1.1);
+}
+
+/* תווית שנפתחת בריחוף */
+.whatsapp-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  opacity: 0;
+  background: #141414;
+  color: #fff;
+  border: 1px solid #FF7A00;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  direction: rtl;
+  transition: max-width 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+}
+
+.whatsapp-button:hover .whatsapp-label,
+.whatsapp-button:focus-visible .whatsapp-label {
+  max-width: 180px;
+  padding: 8px 16px;
+  opacity: 1;
+}
+
+@keyframes waPulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* מובייל: בלי תווית, כפתור מעט קטן */
+@media (max-width: 600px) {
+  .whatsapp-button { right: 14px; bottom: 14px; }
+  .whatsapp-circle { width: 56px; height: 56px; }
+  .whatsapp-button::before { width: 56px; height: 56px; margin-top: -28px; }
+  .whatsapp-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-button::before { animation: none; display: none; }
 }

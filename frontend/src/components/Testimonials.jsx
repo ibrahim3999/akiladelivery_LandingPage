@@ -3,7 +3,8 @@ import '../CSS/Testimonials.css';
 
 export default function Testimonials({ data }) {
   const [startIndex, setStartIndex] = useState(0);
-  const visibleCount = 4;
+  const visibleCount = Math.min(3, data.length);
+  const canScroll = data.length > visibleCount;
 
   const handleNext = () => {
     setStartIndex((prev) => (prev + 1) % data.length);
@@ -20,20 +21,36 @@ export default function Testimonials({ data }) {
 
   return (
     <div className="testimonials-wrapper-container">
-      <h2 className="testimonials-title">המלצות מלקוחות מרוצים</h2>
+      <h2 className="testimonials-title">
+        <span className="accent">המלצות</span> מלקוחות מרוצים
+      </h2>
+      <p className="testimonials-subtitle">
+        ככה הלקוחות שלנו מדברים עלינו, במילים שלהם.
+      </p>
+
       <div className="testimonials-wrapper">
-        <button className="scroll-btn left" onClick={handlePrev}></button>
-        <div className="testimonials-container">
+        {canScroll && (
+          <button className="scroll-btn left" onClick={handlePrev} aria-label="הקודם"></button>
+        )}
+        <div className="testimonials-container" style={{ '--count': visibleCount }}>
           {circularTestimonials.map((t, index) => (
             <div key={index} className="testimonial-card">
-              <img src={t.avatar} alt={t.name} />
+              <p className="message">{t.message}</p>
+
+              {t.rating ? (
+                <div className="stars" aria-label={`${t.rating} כוכבים`}>
+                  {'★'.repeat(t.rating)}
+                </div>
+              ) : null}
+
               <h3>{t.name}</h3>
               <p className="role">{t.role}</p>
-              <p className="message">{t.message}</p>
             </div>
           ))}
         </div>
-        <button className="scroll-btn right" onClick={handleNext}></button>
+        {canScroll && (
+          <button className="scroll-btn right" onClick={handleNext} aria-label="הבא"></button>
+        )}
       </div>
     </div>
   );

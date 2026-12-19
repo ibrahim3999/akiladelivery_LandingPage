@@ -1,34 +1,93 @@
 /* Header.css */
 
-.header {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding: clamp(5px, 2vw, 20px) clamp(15px, 5vw, 40px); 
-  /* padding: top/bottom, left/right */
+/* ===== עטיפה קבועה: פס מידע + תפריט ===== */
+.site-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  direction: rtl;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  box-sizing: border-box;
-  background: linear-gradient(270deg, #FFB347, #FFCC33, #FF6B00);
-  background-size: 600% 600%;
-  animation: gradientMove 10s ease infinite;
-  gap: clamp(0px, 1vw, 20px);
-  min-height: clamp(80px, 12vw, 150px);
-  
- }
-
-@keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
-/* לוגו בצד שמאל */
+/* ===== פס המידע ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px clamp(15px, 5vw, 40px);
+  background: #111;
+  border-bottom: 1px solid #262626;
+  direction: rtl;
+  box-sizing: border-box;
+}
+
+.topbar-info {
+  display: flex;
+  gap: 24px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar a {
+  color: #d8d8d8;
+  font-size: 0.9rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.topbar a:hover {
+  color: #FF7A00;
+}
+
+/* כפתורים בפס המידע */
+.topbar .topbar-btn {
+  color: #fff;
+  font-weight: 700;
+  border: 1px solid #FF7A00;
+  padding: 2px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.topbar .topbar-btn:hover {
+  background: #FF7A00;
+  color: #000;
+}
+
+/* וואטסאפ */
+.topbar .topbar-wa {
+  color: #FF7A00;
+  font-weight: 700;
+}
+
+.topbar .topbar-wa:hover {
+  color: #FFB52E;
+}
+
+/* ===== התפריט ===== */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 6px clamp(15px, 5vw, 40px);
+  position: relative;
+  width: 100%;
+  direction: rtl;
+  box-sizing: border-box;
+  background: #000000;
+  border-bottom: 2px solid #FF7A00;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  gap: clamp(8px, 1vw, 20px);
+  min-height: clamp(64px, 6vw, 88px);
+}
+
+/* לוגו */
 .logo {
   margin-left: auto;
   display: flex;
@@ -36,11 +95,10 @@
 }
 
 .logo img {
-  height: auto;          /* מותאם לגובה ההדר */
-  max-height: 100px;     /* לא יחתך */
+  height: auto;
+  max-height: 64px;
   width: auto;
   display: block;
-  filter: drop-shadow(0 0 10px #FFB347);
   transition: transform 0.3s ease;
 }
 
@@ -74,90 +132,162 @@
   left: 0;
   width: 0%;
   height: 3px;
-  background: linear-gradient(90deg, #FFB347, #FFCC33);
+  background: #FF7A00;
   border-radius: 2px;
   transition: width 0.4s ease;
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.active::after {
   width: 100%;
 }
 
 .nav-links a:hover {
-  color: #ff9800;
+  color: #FF7A00;
   transform: scale(1.05);
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 122, 0, 0.12);
   border-radius: 6px;
 }
 
-/* כפתור CTA */
-.cta-button {
-  background: linear-gradient(45deg, #FFB347, #FF9800);
-  color: #fff;
-  border: none;
-  padding: 6px 16px; /* קטן יותר בהתאם להדר */
-  border-radius: 25px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-position 0.4s ease;
-  background-size: 200% 200%;
+.nav-links a.active {
+  color: #FF7A00;
 }
 
-.cta-button:hover {
-  transform: scale(1.05);
-  background-position: right center;
+/* כפתור הצעת מחיר בתוך התפריט: מוסתר במחשב */
+.nav-links a.nav-cta {
+  display: none;
 }
 
-/* רספונסיבי למובייל */
-@media (max-width: 768px) {
-  .header {
-    flex-direction: column;
-    align-items: center;
-    padding: 5px 15px; /* קטנה עוד יותר למובייל */
+/* כפתור הצעת מחיר */
+.header-cta {
+  background: #FF7A00;
+  color: #000;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 900;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.header-cta:hover {
+  background: #FFB52E;
+  color: #000;
+  transform: translateY(-2px);
+}
+
+/* כפתור ההמבורגר: מוסתר במחשב */
+.menu-toggle {
+  display: none;
+}
+
+/* ===== טאבלט וטלפון: פס דק + תפריט המבורגר ===== */
+@media (max-width: 900px) {
+  .topbar-info a:last-child {
+    display: none;
+  }
+
+  .topbar-actions {
     gap: 8px;
-    min-height: 80px; /* מספיק לגובה לוגו קטן */
+  }
+
+  .topbar a {
+    font-size: 0.85rem;
+  }
+
+  .topbar .topbar-btn {
+    padding: 2px 10px;
+  }
+
+  .header {
+    justify-content: space-between;
+    padding: 6px 15px;
+    gap: 8px;
+    min-height: 60px;
   }
 
   .logo {
     margin-left: 0;
-    justify-content: center;
   }
 
   .logo img {
-    max-height: 60px; /* מותאם למובייל */
+    max-height: 48px;
     width: auto;
   }
 
-  /* קישורים מסודרים ב-3 עמודות בשורה */
+  /* הכפתור הכתום מהמחשב מוסתר, והוא עובר לתוך התפריט */
+  .header-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    color: #FF7A00;
+    border: 1px solid #FF7A00;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+
+  /* התפריט נפתח כרשימה מתחת להדר */
   .nav-links {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    width: 100%;
-    text-align: center;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     margin-left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    padding: 8px 16px 16px;
+    background: #000;
+    border-bottom: 2px solid #FF7A00;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .nav-links.open {
+    display: flex;
   }
 
   .nav-links a {
-    font-size: 0.95rem;
-    display: block;
-    padding: 6px 0;
+    font-size: 1.05rem;
+    padding: 14px 8px;
+    border-bottom: 1px solid #1d1d1d;
   }
 
-  .cta-button {
-    grid-column: span 3;
-    padding: 5px 12px;
-    font-size: 0.85rem;
+  .nav-links a:hover {
+    transform: none;
+    border-radius: 0;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links a.nav-cta {
+    display: block;
+    margin-top: 12px;
+    padding: 12px;
+    background: #FF7A00;
+    color: #000;
+    font-weight: 800;
+    text-align: center;
+    border-bottom: none;
+    border-radius: 10px;
   }
 }
 
-/* אפשרות לעיצוב קטנים יותר (480px) */
-@media (max-width: 480px) {
-  .nav-links {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cta-button {
-    grid-column: span 2;
+@media (max-width: 600px) {
+  .topbar .topbar-wa {
+    display: none;
   }
 }

@@ -3,118 +3,128 @@
   width: 100%;
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 2rem;
+  padding: 2rem 0 3rem;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+/* ===== כותרת ===== */
+.contact-head {
+  width: min(900px, calc(100vw - 2 * clamp(16px, 4vw, 40px)));
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.contact-head h2 {
+  margin: 0 0 0.8rem;
+  color: #fff;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.contact-head h2 .accent {
+  color: #FF7A00;
+}
+
+.contact-head h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 5px;
+  margin: 14px auto 0;
+  background: #FF7A00;
+  border-radius: 3px;
+}
+
+.contact-head p {
+  margin: 1rem 0 0;
+  color: #b8b8b8;
+  line-height: 1.7;
+}
+
+.contact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 1.2rem;
+}
+
+.contact-chips a {
+  padding: 6px 18px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border: 1px solid #FF7A00;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.contact-chips a:hover {
+  background: #FF7A00;
+  color: #000;
+}
+
+/* ===== פריסה ===== */
 .contact-container {
   display: flex;
-  flex-direction: row; /* דסקטופ: תמונה + טופס ליד */
-  gap: 7rem;
-  max-width: 1200px;
-  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 3rem;
+  width: min(1200px, calc(100vw - 2 * clamp(16px, 4vw, 40px)));
   margin: 0 auto;
   box-sizing: border-box;
 }
 
+/* ===== תמונה ===== */
 .contact-image {
   flex: 1;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  min-width: 0;
   border-radius: 1.5rem;
+  overflow: hidden;
+  border: 2px solid #FF7A00;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .contact-image img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
-  border-radius: 1.5rem;
 }
 
-.contact-image .overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.4);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
-  text-align: center;
-  padding: 1rem;
-}
-
-.contact-image h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.contact-image p {
-  font-size: 1.2rem;
-}
-
-/* טופס */
-.contact-form {
+/* ===== טופס ===== */
+.contact-form-wrap {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
 }
+
+/* ===== גדלי טקסט: #home גובר על הכלל הכללי ב-Home.css ===== */
+#home .contact-head h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+#home .contact-head p { font-size: 1.1rem; }
+#home .contact-chips a { font-size: 0.98rem; }
 
 /* =================== רספונסיבי =================== */
 @media (max-width: 1024px) {
   .contact-container {
-    flex-direction: column; /* תמונה מעל טופס */
+    flex-direction: column;
     gap: 1.5rem;
-    padding: 0 1rem;
   }
 
-  .contact-image h2 {
-    font-size: 2rem;
-  }
-
-  .contact-image p {
-    font-size: 1rem;
-  }
-}
-
-@media (max-width: 1500px) {
-  .contact-page {
-    padding: 1rem;
-  }
-
-  .contact-image h2 {
-    font-size: 1.8rem;
-  }
-
-  .contact-image p {
-    font-size: 0.95rem;
-  }
-
-  .contact-form {
+  .contact-image,
+  .contact-form-wrap {
     width: 100%;
+  }
+
+  .contact-image {
+    max-width: 560px;
   }
 }
 
 @media (max-width: 480px) {
-  .contact-image h2 {
-    font-size: 1.5rem;
-  }
-
-  .contact-image p {
-    font-size: 0.9rem;
-  }
-
-  .contact-page {
-    padding: 0.8rem;
-  }
+  .contact-page { padding: 1rem 0 2rem; }
+  .contact-head { margin-bottom: 1.5rem; }
 }

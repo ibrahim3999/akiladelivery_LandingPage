@@ -1,3 +1,4 @@
+
 body.desktop #home{ /* גובה דינמי לפי חלון + רווח קבוע */ padding-top: calc(70px + 2rem); 
     /* 70px = גובה ההאדר שלך */ min-height: 100vh;
      /* תמיד תופס לפחות את כל המסך */ box-sizing: border-box;

@@ -1,0 +1,213 @@
+/* ===== החלת ההגדרות על כל האתר ===== */
+html.a11y-text-large { font-size: 112.5%; }
+html.a11y-text-xl { font-size: 125%; }
+
+html.a11y-gray { filter: grayscale(1); }
+html.a11y-contrast { filter: contrast(1.35); }
+html.a11y-gray.a11y-contrast { filter: grayscale(1) contrast(1.35); }
+
+html.a11y-contrast a { text-decoration: underline; }
+
+/* סימון מיקוד ברור למשתמשי מקלדת בלבד */
+:focus-visible {
+  outline: 3px solid #FFB52E;
+  outline-offset: 2px;
+}
+
+/* ===== כפתור צף ===== */
+.a11y-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 110px; /* מעל כפתור האינסטגרם */
+  z-index: 1100;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #FF7A00;
+  color: #000;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(255, 122, 0, 0.4);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.a11y-fab:hover {
+  background: #FFB52E;
+  transform: scale(1.06);
+}
+
+/* ===== הלוח ===== */
+.a11y-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 180px;
+  z-index: 1100;
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 18px;
+  background: #141414;
+  border: 2px solid #FF7A00;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  text-align: right;
+}
+
+.a11y-head {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -18px -18px 14px;
+  padding: 18px 18px 12px;
+  background: #141414;
+  border-radius: 18px 18px 0 0;
+}
+
+.a11y-head h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.a11y-panel button.a11y-close {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #1d1d1d;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 50%;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.a11y-panel button.a11y-close:hover {
+  border-color: #FF7A00;
+  color: #FF7A00;
+}
+
+.a11y-group {
+  margin-bottom: 14px;
+}
+
+.a11y-group h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.a11y-row {
+  display: flex;
+  gap: 8px;
+}
+
+.a11y-panel button.a11y-opt {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 8px;
+  background: #1d1d1d;
+  color: #fff;
+  border: 1px solid #2c2c2c;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.a11y-panel button.a11y-opt:hover {
+  border-color: #FF7A00;
+}
+
+.a11y-panel button.a11y-opt.active {
+  background: #FF7A00;
+  border-color: #FF7A00;
+  color: #000;
+}
+
+.a11y-panel button.a11y-wide {
+  width: 100%;
+  flex: none;
+}
+
+.a11y-panel button.a11y-reset {
+  width: 100%;
+  margin: 4px 0 14px;
+  padding: 12px 10px;
+  background: transparent;
+  color: #fff;
+  border: none;
+  border-top: 1px solid #2c2c2c;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-panel button.a11y-reset:hover {
+  color: #FF7A00;
+}
+.a11y-about {
+  padding: 12px 14px;
+  background: #1d1d1d;
+  border: 1px solid #2c2c2c;
+  border-radius: 14px;
+}
+
+.a11y-about h3 {
+  margin: 0 0 6px;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.a11y-about p {
+  margin: 0;
+  color: #b8b8b8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.a11y-about a {
+  color: #FF7A00;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .a11y-fab { bottom: 100px; width: 52px; height: 52px; }
+  .a11y-panel { bottom: 165px; }
+}
+/* גודל טקסט גדול: מונע גלישה הצידה ושבירת מילים ארוכות */
+html.a11y-text-large body,
+html.a11y-text-xl body {
+  overflow-x: hidden;
+}
+
+html.a11y-text-large #home,
+html.a11y-text-xl #home {
+  overflow-x: hidden;
+}
+
+html.a11y-text-large #home *,
+html.a11y-text-xl #home * {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

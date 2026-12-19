@@ -9,15 +9,14 @@
   background: linear-gradient(120deg, #fff7f0, #ffeedd); /* גרדיאנט עדין */
   gap: 50px;
   flex-wrap: wrap;
-  
 }
 
 .about-company .image-container {
-  flex: 1;
+  flex: 1.3;
   min-width: 400px;
   animation: slideInLeft 1s ease-out;
   display: flex;
-  justify-content: flex-end; /* דוחף את התמונה לצד ימין */
+  justify-content: center;
 }
 
 .about-company .image-container img {
@@ -26,11 +25,6 @@
   border-radius: 25px;
   object-fit: cover;
   box-shadow: 0 12px 30px rgba(0,0,0,0.2);
-  transition: transform 0.3s ease;
-}
-
-.about-company .image-container img:hover {
-  transform: scale(1.05);
 }
 
 .about-company .content {
@@ -41,22 +35,61 @@
   animation: slideInRight 1s ease-out;
 }
 
-.about-company .content h1 {
-  font-size: 3rem;
-  color: #ff7a00;
-  margin-bottom: 25px;
-  font-weight: 800;
-  text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+/* ===== כותרת ===== */
+/* #home גובר על הכלל הכללי ב-Home.css שהקטין את כל הטקסטים */
+#home .about-company .content h1 {
+  isolation: isolate;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #111;
+  margin: 0 0 28px;
+  text-shadow: none;
 }
 
-.about-company .content p {
-  font-size: 1.2rem;
-  line-height: 1.9;
-  color: #444;
-  margin-bottom: 30px;
+/* השורה השנייה על פס כתום חד */
+#home .about-company .content h1 .accent {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.3em;
+  margin-top: 0.1em;
+  font-size: inherit;
+  color: #000;
 }
 
-/* אנימציות */
+#home .about-company .content h1 .accent::before {
+  content: "";
+  position: absolute;
+  inset: 0.06em 0;
+  background: #FF7A00;
+  transform: skewX(-10deg);
+  transform-origin: right center;
+  z-index: -1;
+  animation: slabWipe 0.7s 0.2s ease-out both;
+}
+
+/* ===== פסקה ===== */
+#home .about-company .content p {
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  line-height: 1.8;
+  max-width: 30em;
+  color: #333;
+  margin: 0 0 30px;
+  padding-inline-start: 18px;
+  border-inline-start: 5px solid #FF7A00;
+}
+
+/* שם החברה, מסומן בכתום */
+#home .about-company .content .brand {
+  font-size: inherit;
+  font-weight: 900;
+  color: #000;
+  letter-spacing: 0.02em;
+  background: linear-gradient(transparent 58%, rgba(255, 122, 0, 0.45) 58%);
+}
+
+/* ===== אנימציות ===== */
 @keyframes slideInLeft {
   from { opacity: 0; transform: translateX(-50px); }
   to { opacity: 1; transform: translateX(0); }
@@ -67,7 +100,16 @@
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* רספונסיבי לטלפונים */
+@keyframes slabWipe {
+  from { transform: skewX(-10deg) scaleX(0); }
+  to   { transform: skewX(-10deg) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home .about-company .content h1 .accent::before { animation: none; }
+}
+
+/* ===== רספונסיבי לטלפונים ===== */
 @media (max-width: 768px) {
   .about-company {
     flex-direction: column-reverse;
@@ -76,20 +118,18 @@
   }
 
   .about-company .image-container {
-    justify-content: center; /* התמונה באמצע */
-    min-width: unset; /* שלא יחרוג */
+    justify-content: center;
+    min-width: unset;
   }
 
   .about-company .content {
     text-align: center;
+    min-width: unset;
   }
 
-  .about-company .content h1 {
-    font-size: 2rem;
+  #home .about-company .content p {
+    border-inline-start: none;
+    padding-inline-start: 0;
+    margin-inline: auto;
   }
-
-  .about-company .content p {
-    font-size: 1rem;
-  }
-  
 }

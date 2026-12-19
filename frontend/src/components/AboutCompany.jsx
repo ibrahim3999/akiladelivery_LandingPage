@@ -1,16 +1,18 @@
 import React from 'react';
 import '../CSS/AboutCompany.css';
-import deliveryImage from '../assets/AboutCom.png';
+import deliveryImage from '../assets/aboutComNew.png';
 
 const AboutCompany = () => {
   return (
-    <section className="about-company">
+    <section className="about-company" dir="rtl">
       <div className="content">
-        <h1>אקילה דיליברי</h1>
+        <h1>
+          מכל מקום,
+          <span className="accent">לכל יעד.</span>
+        </h1>
         <p>
-          אקילה דליברי – המשלוחים שלך, במהירות ובאמינות
-מחפשים פתרון שילוח מהיר, מקצועי ואמין? אקילה דליברי כאן כדי לספק חוויית משלוח מלאה – מההזמנה ועד שהחבילה מגיעה ליעד בבטחה ובמהירות. עם צוות מסור ומקצועי, זמני אספקה קצרצרים וכיסוי רחב בכל רחבי הארץ, אנחנו הופכים כל משלוח לחוויה קלה, מהירה ונוחה.
-אקילה דליברי – הבחירה החכמה למשלוחים שלך.
+          <strong className="brand"> akila delivery </strong> – שירות מקצועי
+          וזריז, לכל רחבי הארץ. אתם מזמינים, ואנחנו דואגים לשאר.
         </p>
       </div>
       <div className="image-container">

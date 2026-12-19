@@ -1,9 +1,7 @@
 import { useEffect } from "react";
-import AppNavbar from '../components/AppNavbar';
 import AboutCompany from "../components/AboutCompany.jsx";
 import AboutUs from "../components/AboutUs.jsx";
 import ContactForm from "../components/ContactForm.jsx";
-import Header from "../components/Header.jsx";
 import Services from "../components/Services.jsx";
 import Testimonials from "../components/Testimonials.jsx";
 import WhyUs from "../components/WhyUs.jsx";
@@ -26,7 +24,6 @@ export default function Home() {
 
   return (
     <div id="home">
-      <Header></Header>
       <AboutCompany />
       <ContactForm variant="minimal-white" />
       <Services />
@@ -34,11 +31,9 @@ export default function Home() {
       <WhyUs />
       <ContactForm variant="light-modern" />
       <Testimonials data={testimonialsData} />
-    
+
       {/* כפתורי רשתות חברתיות */}
       <WhatsAppButton />
-      <InstagramButton />
-      <AppNavbar />
     </div>
   );
 }

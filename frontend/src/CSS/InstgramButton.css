@@ -1,27 +1,37 @@
 .instagram-button {
   position: fixed;
-  bottom: 35px;      /* מרחק מהתחתית */
-  left: 25px;        /* צד שמאל */
-  width: 70px;       /* ריבוע */
-  height: 70px;      /* ריבוע */
-  border-radius: 50%; /* הופך את הכפתור לעגול */
-  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  bottom: 20px;
+  left: 20px;
+  z-index: 1100;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  z-index: 1000;
+  color: #fff;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .instagram-button:hover {
   transform: scale(1.1);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-.instagram-button img {
-  width: 150px;   /* מתאים לגודל הכפתור */
-  height: 150px;  /* ריבוע, כך האייקון עגול */
-  border-radius: 50%; /* מוודא שהאייקון עצמו גם עגול */
-  object-fit: cover;
+.instagram-icon {
+  width: 52%;
+  height: 52%;
+  display: block;
+}
+
+/* טלפון: מעט קטן, באותו קו של כפתור הוואטסאפ */
+@media (max-width: 600px) {
+  .instagram-button {
+    bottom: 14px;
+    left: 14px;
+    width: 56px;
+    height: 56px;
+  }
 }

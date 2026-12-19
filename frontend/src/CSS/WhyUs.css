@@ -1,27 +1,41 @@
 .why-section {
   max-width: 1100px;
   margin: 4rem auto;
-  padding: 2rem;
-  background: linear-gradient(90deg, #ffffff 0%, #fff7f0 100%);
+  padding: 2.2rem;
+  background: #141414;
+  border: 2px solid #FF7A00;
   border-radius: 2rem;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   text-align: center;
-  direction: rtl; /* עברית */
+  direction: rtl;
 }
 
 .why-section h2 {
-  font-size: 2rem;
-  font-weight: 800;
-  color: #ff7f00;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
+  color: #fff;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.why-section h2 .accent {
+  color: #FF7A00;
+}
+
+.why-section h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin: 14px auto 0;
+  background: #FF7A00;
+  border-radius: 3px;
 }
 
 .why-text {
-  font-size: 1rem;
-  color: #555;
-  line-height: 1.6;
   max-width: 700px;
   margin: 0 auto 2rem auto;
+  color: #b8b8b8;
+  line-height: 1.7;
 }
 
 .why-container {
@@ -31,58 +45,66 @@
 }
 
 .why-box {
-  background: #fff;
+  background: #1d1d1d;
+  border: 1px solid #2c2c2c;
   border-radius: 1.5rem;
   padding: 1.5rem;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-  transition: transform 0.3s ease;
-}
-
-.why-box:hover {
-  transform: translateY(-5px);
-}
-
-.why-box h3 {
-  font-size: 1.3rem;
-  color: #333;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
-}
-
-.why-box p {
-  font-size: 0.95rem;
-  color: #666;
-  line-height: 1.5;
-}
-.why-box {
-  background: #fff;
-  border-radius: 1.5rem;
-  padding: 1.5rem;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-  transition: transform 0.3s ease;
   text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .why-box:hover {
   transform: translateY(-5px);
+  border-color: #FF7A00;
+}
+
+.why-icon-wrap {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff7f0;
+  border: 2px solid #FF7A00;
+  border-radius: 20px;
 }
 
 .why-icon {
-  width: 60px;
-  height: 60px;
-  margin-bottom: 1rem;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
 }
 
 .why-box h3 {
-  font-size: 1.3rem;
-  color: #333;
-  margin-bottom: 0.5rem;
-  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #fff;
+  font-weight: 800;
 }
 
 .why-box p {
-  font-size: 0.95rem;
-  color: #666;
-  line-height: 1.5;
+  margin: 0;
+  color: #b8b8b8;
+  line-height: 1.6;
+}
+
+/* ===== גדלי טקסט: #home גובר על הכלל הכללי ב-Home.css ===== */
+.why-section h2,
+#home .why-section h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); }
+
+.why-text,
+#home .why-section .why-text { font-size: 1.05rem; }
+
+.why-box h3,
+#home .why-box h3 { font-size: 1.3rem; }
+
+.why-box p,
+#home .why-box p { font-size: 1rem; }
+
+/* ===== מובייל ===== */
+@media (max-width: 600px) {
+  .why-section {
+    margin: 2rem 12px;
+    padding: 1.4rem;
+  }
 }

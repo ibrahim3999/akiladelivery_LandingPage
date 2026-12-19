@@ -1,122 +1,116 @@
-/* כותרת הדף */
-h2 {
-  text-align: center;
-  font-size: 2.5rem;
-  font-weight: 900;
-  color: #6a6866;
-  margin-bottom: 3rem;
-  position: relative;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  background: linear-gradient(90deg, #0b0b0b, #ffbf50);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.reviews-page {
+  width: min(1200px, calc(100vw - 2 * clamp(16px, 4vw, 40px)));
+  margin: 0 auto;
+  padding: 150px 0 4rem; /* מקום להדר הקבוע */
+  box-sizing: border-box;
+  direction: rtl;
 }
 
-/* קו מקסים מתחת לכותרת */
-h2::after {
+/* ===== כותרת ===== */
+.reviews-head {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.reviews-head h2 {
+  margin: 0 0 0.8rem;
+  color: #fff;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.reviews-head h2 .accent {
+  color: #FF7A00;
+}
+
+.reviews-head h2::after {
   content: "";
   display: block;
   width: 80px;
-  height: 4px;
-  background: linear-gradient(90deg, #0d0c0a, #ffbf50);
-  border-radius: 2px;   
-  margin: 10px auto 0 auto;
-  transition: width 0.3s ease;
-}
-h2:hover::after {
-  width: 120px;
+  height: 5px;
+  margin: 14px auto 0;
+  background: #FF7A00;
+  border-radius: 3px;
 }
 
-/* קונטיינר של כל ההמלצות */
+.reviews-head p {
+  margin: 1rem 0 0;
+  color: #b8b8b8;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* ===== גריד ===== */
 .reviews-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  max-width: 1200px; /* תקרה לרוחב */
-  margin: 100px auto 5rem auto; /* מרכז את הקונטיינר */
-  padding: 0 1rem;
-  justify-items: right; /* מרכז את כל הכרטיסים בכל תא */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+  justify-content: center;
+  gap: 1.5rem;
 }
 
-/* כרטיס המלצה */
+/* ===== כרטיס ===== */
 .review-card {
-  background: linear-gradient(135deg, #fffaf5, #fff1e0);
-  border-radius: 1.5rem;
-  padding: 2rem 1.5rem;
-  text-align: center;
-  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  width: 100%;
-  max-width: 350px; /* מונע שהכרטיס יתרחב יותר מדי */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 3.2rem 1.8rem 1.8rem;
+  background: #141414;
+  border: 1px solid #262626;
+  border-radius: 1.2rem;
+  text-align: right;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .review-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 35px rgba(0,0,0,0.15);
+  border-color: #FF7A00;
 }
 
-/* תמונת המשתמש */
-.review-avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-bottom: 1rem;
-  border: 3px solid #ff7f00;
+/* סימן ציטוט בפינה */
+.review-card::before {
+  content: "”";
+  position: absolute;
+  top: 8px;
+  left: 20px;
+  font-family: Georgia, serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: #FF7A00;
+  opacity: 0.7;
 }
 
-/* שם המשתמש */
-.review-name {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #333;
-  margin-bottom: 0.2rem;
-}
-
-/* תפקיד המשתמש */
-.review-role {
-  font-size: 0.9rem;
-  color: #ff7f00;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-/* תוכן ההמלצה */
 .review-message {
-  font-size: 1rem;
-  color: #555;
-  line-height: 1.5;
+  flex: 1;
+  margin: 0 0 1.2rem;
+  color: #e6e6e6;
+  font-size: 1.1rem;
+  line-height: 1.8;
 }
 
-/* רספונסיבי */
-@media (max-width: 768px) {
-  h2 {
-    font-size: 2rem;
-  }
-  .reviews-container {
-    grid-template-columns: 1fr; /* כרטיס אחד בשורה */
-    gap: 1.5rem;
-    max-width: 90%; /* קטן יותר במובייל */
-    margin: 60px auto 3rem auto;
-    justify-items: center;
-  }
-
-  .review-card {
-    padding: 1.5rem 1rem;
-  }
-}
-/* Home.css */
-
-/* מוסיפים רווח דינמי מתחת ל-Header */
-#home {
-  padding-top: clamp(100px, 12vh, 150px); /* מתאים אוטומטית לפי גובה המסך */
+.review-stars {
+  margin-bottom: 0.8rem;
+  color: #FF7A00;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
 }
 
-/* רספונסיבי למובייל */
-@media screen and (max-width: 768px) {
-  #home {
-    padding-top: clamp(60px, 15vh, 100px); /* ריווח קטן יותר במובייל */
-  }
+.review-name {
+  margin: 0;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.review-role {
+  margin: 0.2rem 0 0;
+  color: #FF7A00;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* ===== מובייל ===== */
+@media (max-width: 600px) {
+  .reviews-page { padding: 120px 0 2.5rem; }
+  .reviews-container { grid-template-columns: 1fr; }
 }
